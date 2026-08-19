@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>22053312 范凯</title>
+    <link rel="stylesheet" href="page.css">
+    <script src="page.js"></script>
+    <script src="china.js"></script>
+    <script src="eachars.js"></script>
+</head>
+<body>
+    <div class="title">
+        <span class="time">
+           
+        </span>
+        22053312 范凯
+    </div>
+    <div class="left1">
+      <span class="name">
+       河南省气象预警月报
+      </span>
+      <div id="left1" style="height: 100%"></div>
+      
+      <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+      <script type="text/javascript">
+        var dom = document.getElementById('left1');
+         var myChart = echarts.init(dom, null, {
+           renderer: 'canvas',
+           useDirtyRect: false
+         });
+         var app = {};
+         
+         var option;
+        myChart.setOption(
+         (option = {
+        xAxis: {
+        type: 'category',
+         name: '月份',
+         data: ['22年4月','22年5月','22年6月','22年7月','22年8月','22年9月', '22年10月', '22年11月', '22年12月', '23年1月', '23年2月', '23年3月','23年4月','23年5月','23年6月','23年7月','23年8月','23年9月','23年10月']
+       },
+       yAxis: {
+         type: 'value',
+         name: '预警次数',
+       },
+       series: [
+         {
+           data: [736,449,2194,2694,2796,478, 573, 697, 336, 1110, 460, 440,1014,741,62,2309,1752,695,247],
+           type: 'bar'
+         }
+       ]
+        })
+        );
+      
+         if (option && typeof option === 'object') {
+           myChart.setOption(option);
+         }
+      
+         window.ntListener('resize', myChart.resize);
+       </script>
+    </div>
+    <div class="left2">
+      <div id="left2" style="height: 100%"></div>
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <script type="text/javascript">
+    var dom = document.getElementById('left2');
+    var myChart = echarts.init(dom, null, {
+      renderer: 'canvas',
+      useDirtyRect: false
+    });
+    var app = {};
+    
+    var option;
+
+    option = {
+  title: {
+    text: '自然灾害损失占比',
+    
+    left: 'center'
+  },
+  tooltip: {
+    trigger: 'item'
+  },
+  legend: {
+    orient: 'vertical',
+    left: 'left'
+  },
+  series: [
+    {
+      name: 'Access From',
+      type: 'pie',
+      radius: '50%',
+      data: [
+        { value: 3, name: '暴风雪，低温' },
+        { value: 26, name: '地震' },
+        { value: 10, name: '干旱' },
+        { value: 27, name: '洪水' },
+        { value: 14, name: '极端天气' },
+        { value: 1, name: '欧洲风暴' },
+        { value: 0, name: '其他' },
+        { value: 16, name: '台风' },
+        { value: 3, name: '野外火灾' },
+      ],
+      emphasis: {
+        itemStyle: {
+          shadowBlur: 10,
+          shadowOffsetX: 0,
+          shadowColor: 'rgba(0, 0, 0, 0.5)'
+        }
+      }
+    }
+  ]
+};
+
+    if (option && typeof option === 'object') {
+      myChart.setOption(option);
+    }
+
+    window.addEventListener('resize', myChart.resize);
+  </script>
+    </div>
+    <div class="center1">
+      坚持以防为主、防抗救相结合，坚持常态减灾和非常态救灾相统一，努力实现从注重灾后救助向注重灾前预防转变，
+      从应对单一灾种向综合减灾转变，从减少灾害损失向减轻灾害风险转变，全面提升全社会抵御自然灾害的综合防范能力。
+                                                                                     -习近平
+                                                                                     
+    </div>
+    <div class="center2">
+      <div id="center2" style="height: 100%"></div>
+      <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+      <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+      <script type="text/javascript">
+        var dom = document.getElementById('center2');
+        var myChart = echarts.init(dom, null, {
+          renderer: 'canvas',
+          useDirtyRect: false
+        });
+        var app = {};
+        var ROOT_PATH = 'https://echarts.apache.org/examples';
+        var option;
+      
+        myChart.showLoading();
+      $.get( 'https://geo.datav.aliyun.com/areas_v3/bound/420000_full.json', function (geoJson) {
+      myChart.hideLoading();
+      echarts.registerMap('HB', geoJson);
+      myChart.setOption(
+        (option = { 
+          title:{
+            show:false
+          },
+          xAxis:{
+            show:false,
+            data:[],
+            name:'',
+          },
+          yAxis:{
+            name:'',
+          },
+          tooltip: {
+            trigger: 'item',
+            formatter: '{b}<br/>{c} (p / km2)'
+          },
+          toolbox: {
+            show: true,
+            orient: 'vertical',
+            left: 'right',
+            top: 'center',
+            feature: {
+              dataView: { readOnly: false },
+              restore: {},
+              saveAsImage: {}
+            }
+          },
+          visualMap: {
+            min: 800,
+            max: 50000,
+            text: ['High', 'Low'],
+            realtime: false,
+            calculable: true,
+            inRange: {
+              color: ['lightskyblue', 'yellow', 'orangered']
+            }
+          },
+          series: [
+            {
+              name: '',
+              type: 'map',
+              map: 'HB',
+              label: {
+                show: true
+              },
+              data: [
+                { name: '十堰市', value: 28 },
+                { name: '神农架林区', value: 15477.48 },
+                { name: '恩施土家族苗族自治州', value: 31686.1 },
+                { name: '襄阳市', value: 6992.6 },
+                { name: '宜昌市', value: 44045.49 },
+                { name: '随州市', value: 40689.64 },
+                { name: '荆门市', value: 37659.78 },
+                { name: '荆州市', value: 45180.97 },
+                { name: '孝感市', value: 55204.26 },
+                { name: '天门市', value: 21900.9 },
+                { name: '潜江市', value: 4918.26 },
+                { name: '仙桃市', value: 5881.84 },
+                { name: '武汉市', value: 4178.01 },
+                { name: '咸宁市', value: 2227.92 },
+                { name: '黄冈市', value: 2180.98 },
+                { name: '鄂州市', value: 9172.94 },
+                { name: '黄石市', value: 3368 },
+              ],
+              // 自定义名称映射
+              nameMap: {
+                'Central and Western': '中西区',
+                Eastern: '东区',
+                Islands: '离岛',
+                'Kowloon City': '九龙城',
+                'Kwai Tsing': '葵青',
+                'Kwun Tong': '观塘',
+                North: '北区',
+                'Sai Kung': '西贡',
+                'Sha Tin': '沙田',
+                'Sham Shui Po': '深水埗',
+                Southern: '南区',
+                'Tai Po': '大埔',
+                'Tsuen Wan': '荃湾',
+                'Tuen Mun': '屯门',
+                'Wan Chai': '湾仔',
+                'Wong Tai Sin': '黄大仙',
+                'Yau Tsim Mong': '油尖旺',
+                'Yuen Long': '元朗'
+              }
+            }
+          ]
+        })
+      );
+      });
+      
+        if (option && typeof option === 'object') {
+          myChart.setOption(option);
+        }
+      
+        window.addEventListener('resize', myChart.resize);
+      </script>
+    </div>
+    <div class="right1">
+      <div id="right1" style="height: 100%"></div>
+      <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+      <script type="text/javascript">
+       var dom = document.getElementById('right1');
+      var myChart = echarts.init(dom, null, {
+      renderer: 'canvas',
+      useDirtyRect: false
+      });
+    var app = {};
+    
+    var option;
+
+    option = {
+  title: {
+    text: '周口市未来一周天气预报'
+  },
+  tooltip: {
+    trigger: 'axis'
+  },
+  legend: {},
+  toolbox: {
+    show: true,
+    feature: {
+      dataZoom: {
+        yAxisIndex: 'none'
+      },
+      dataView: { readOnly: false },
+      magicType: { type: ['line', 'bar'] },
+      restore: {},
+      saveAsImage: {}
+    }
+  },
+  xAxis: {
+    type: 'category',
+    boundaryGap: false,
+    data: ['Sat', 'Sun', 'Mon', 'Tue', 'Fri', 'Thu', 'Fri']
+  },
+  yAxis: {
+    type: 'value',
+    axisLabel: {
+      formatter: '{value} °C'
+    }
+  },
+  series: [
+    {
+      name: '最高温',
+      type: 'line',
+      data: [13, 12, 12, 15, 18, 16, 14],
+      markPoint: {
+        data: [
+          { type: 'max', name: 'Max' },
+          { type: 'min', name: 'Min' }
+        ]
+      },
+      markLine: {
+        data: [{ type: 'average', name: 'Avg' }]
+      }
+    },
+    {
+      name: '最低温',
+      type: 'line',
+      data: [11, 8, 7, 6, 9, 4, 4],
+      markPoint: {
+        data: [{ name: '周最低', value: -2, xAxis: 1, yAxis: -1.5 }]
+      },
+      markLine: {
+        data: [
+          { type: 'average', name: 'Avg' },
+          [
+            {
+              symbol: 'none',
+              x: '90%',
+              yAxis: 'max'
+            },
+            {
+              symbol: 'circle',
+              label: {
+                position: 'start',
+                formatter: 'Max'
+              },
+              type: 'max',
+              name: '最高点'
+            }
+          ]
+        ]
+      }
+    }
+  ]
+};
+
+    if (option && typeof option === 'object') {
+      myChart.setOption(option);
+    }
+
+    window.addEventListener('resize', myChart.resize);
+  </script>
+    </div>
+    <div class="right2">
+      <!DOCTYPE html>
+<html lang="zh-CN" style="height: 100%">
+<head>
+  <meta charset="utf-8">
+</head>
+<body style="height: 100%; margin: 0">
+  <div id="container" style="height: 100%"></div>
+
+  
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <script type="text/javascript">
+    var dom = document.getElementById('container');
+    var myChart = echarts.init(dom, null, {
+      renderer: 'canvas',
+      useDirtyRect: false
+    });
+    var app = {};
+    
+    var option;
+
+    option = {
+      title:{
+        text:'2023年1-9月广东省生产安全事故总数情况',
+        left:'center'
+      },
+  legend: {top:'20'},
+  tooltip: {},
+  dataset: {
+    source: [
+      ['农林牧渔业', '起数（起）', '死亡（人）'],
+      ['采矿业', 12, 11],
+      ['商贸制造业', 2, 2],
+      ['建筑业', 120, 107],
+      ['交通运输和仓储业', 1508, 1213],
+      ['其他行业', 73, 69],
+    ]
+  },
+  xAxis: { type: 'category' },
+  yAxis: {},
+  // Declare several bar series, each will be mapped
+  // to a column of dataset.source by default.
+  series: [{ type: 'bar' }, { type: 'bar' }]
+};
+
+    if (option && typeof option === 'object') {
+      myChart.setOption(option);
+    }
+
+    window.addEventListener('resize', myChart.resize);
+  </script>
+</body>
+</html>
+      
+
+
+      
+    </div>
+    <script src="page.js"></script>
+</body>
+
+ 
+

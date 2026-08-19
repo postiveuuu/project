@@ -1,0 +1,20 @@
+﻿{
+    "files.encoding":  "utf8",
+    "C_Cpp.default.compilerPath":  "E:\\vscode C MinGW-w64\\bin\\gcc.exe",
+    "C_Cpp.default.includePath":  [
+                                      "${workspaceFolder}/**"
+                                  ],
+    "C_Cpp.default.cStandard":  "c17",
+    "C_Cpp.default.cppStandard":  "c++17",
+    "C_Cpp.default.intelliSenseMode":  "windows-gcc-x64",
+    "terminal.integrated.env.windows":  {
+                                            "Path":  "E:\\vscode C MinGW-w64\\bin;${env:Path}"
+                                        },
+    "terminal.integrated.inheritEnv":  true,
+    "code-runner.runInTerminal":  true,
+    "code-runner.saveFileBeforeRun":  true,
+    "code-runner.executorMap":  {
+                                    "c":  "cd $dir \u0026\u0026 gcc -std=c17 $fileName -o $fileNameWithoutExt.exe \u0026\u0026 $dir$fileNameWithoutExt.exe",
+                                    "cpp":  "cd $dir \u0026\u0026 g++ -std=c++17 $fileName -o $fileNameWithoutExt.exe \u0026\u0026 $dir$fileNameWithoutExt.exe"
+                                }
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="a.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>first</title>
+    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.2.2/echarts.min.js"></script>
+</head>
+<body>
+ <span class="time" id="time"></span>
+
+<div id="title">22053312范凯</div>
+<div id="left1">
+    <div id="myChart" style="width: 400px;height:360px;"></div>
+    <script>
+      var chartDom = document.getElementById('myChart');
+      var myChart = echarts.init(chartDom);
+      var option;
+  
+      option = {
+          title: {
+              text: 'X省气象预警月报',
+              left: 'left'
+          },
+          legend: {
+              data: ['2022', '2023'],
+              right: 'right',
+              top: 'top'
+          },
+          xAxis: {
+              type: 'category',
+              data: ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月']
+          },
+          yAxis: {
+              type: 'value'
+          },
+          series: [{
+              name: '2022',
+              data: [120, 200, 150, 80, 70, 110, 130, 90, 100, 220, 230, 210],
+              type: 'bar',
+              showBackground: true,
+              backgroundStyle: {
+                  color: 'rgba(180, 180, 180, 0.2)'
+              }
+          },
+          {
+              name: '2023',
+              data: [130, 210, 160, 90, 80, 120, 140, 100, 110, 230, 240, 220],
+              type: 'bar',
+              showBackground: true,
+              backgroundStyle: {
+                  color: 'rgba(180, 180, 180, 0.2)'
+              }
+          }]
+      };
+  
+      option && myChart.setOption(option);
+  </script>
+</div>
+<div id="left2">左2</div>
+<div id="center1">中间1</div>
+<div id="center2">中间2</div>
+
+<div id="right1">
+    <div id="weather" style="width: 400px;height:350px;"></div>
+    <script type="text/javascript">
+        var myChart = echarts.init(document.getElementById('right1'));
+        var option;
+   
+        option = {
+     title: {
+       text: '周口市一周天气预报 '
+     },
+     tooltip: {
+       trigger: 'axis'
+     },
+     legend: {},
+     toolbox: {
+       show: true,
+       feature: {
+         dataZoom: {
+           yAxisIndex: 'none'
+         },
+         dataView: { readOnly: false },
+         magicType: { type: ['line', 'bar'] },
+         restore: {},
+         saveAsImage: {}
+       }
+     },
+     xAxis: {
+       type: 'category',
+       boundaryGap: false,
+       data: ['周一', '周二', '周三', '周四', '周五', '周六', '周天']
+     },
+     yAxis: {
+       type: 'value',
+       axisLabel: {
+         formatter: '{value} °C'
+       }
+     },
+     series: [
+       {
+         name: 'Highest',
+         type: 'line',
+         data: [16, 15, 17, 17, 16, 18, 18],
+         markPoint: {
+           data: [
+             { type: 'max', name: 'Max' },
+             { type: 'min', name: 'Min' }
+           ]
+         },
+         markLine: {
+           data: [{ type: 'average', name: 'Avg' }]
+         }
+       },
+       {
+         name: 'Lowest',
+         type: 'line',
+         data: [7, 8, 5, 7, 5, 9, 1],
+         markPoint: {
+           data: [{ name: '周最低', value: -2, xAxis: 1, yAxis: -1.5 }]
+         },
+         markLine: {
+           data: [
+             { type: 'average', name: 'Avg' },
+             [
+               {
+                 symbol: 'none',
+                 x: '90%',
+                 yAxis: 'max'
+               },
+               {
+                 symbol: 'circle',
+                 label: {
+                   position: 'start',
+                   formatter: 'Max'
+                 },
+                 type: 'max',
+                 name: '最高点'
+               }
+             ]
+           ]
+         }
+       }
+     ]
+   };
+          option && myChart.setOption(option);
+         </script>
+</div>
+<div id="right2">右2</div>
+
+<script>
+   setInterval(function() {
+    var now = new Date();
+    var timeElement = document.getElementById('time');
+    // 修改这里，将日期格式设置为 "年，月，日"
+    timeElement.innerHTML = now.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' }) + ' ' + now.toLocaleTimeString();
+}, 1000);
+    </script>
+<script src="/js/time.js"></script>
+
+
+</body>
+</html>

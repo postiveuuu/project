@@ -1,0 +1,74 @@
+.title{
+    height:10%;
+    width: 100%;
+    position: absolute;
+    background-color: rgb(234, 221, 221);
+    top:0;
+    left:0;
+    display: flex;
+    justify-content: center;
+    color: aliceblue;
+    align-items: center;
+    font-size: 40px;
+}
+.time{
+    position: absolute;
+    left:20px;
+    font-size: 20px;
+    color: white;
+}
+.left1{
+    background-color: rgb(255, 255, 255);
+    width: 30%;
+    height: 45%;
+    position: absolute;
+    top: 10%;
+    left: 0;
+}
+.name{
+    position: relative;
+    width: 30%;
+    left: 35%;
+    top: 20px;
+    font-size: 20px;
+}
+.left2{
+background-color: rgb(255, 255, 255);
+width: 30%;
+height:45%;
+position: absolute;
+top:55%;
+left:0;
+}
+.center1{
+background-color: rgb(94, 70, 70);
+width: 40%;
+height:25%;
+position: absolute;
+top:10%;
+left:30%;
+}
+.center2{
+background-color: rgb(255, 255, 255);
+width: 40%;
+height:65%;
+position: absolute;
+top:35%;
+left:30%;
+}
+.right1{
+background-color: rgb(255, 255, 255);
+width: 30%;
+height:45%;
+position: absolute;
+top:10%;
+left:70%;
+}
+.right2{
+background-color:whitesmoke;
+width: 30%;
+height:45%;
+position: absolute;
+top:55%;
+left:70%;
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>map</title>
+    <script src="echarts.js"></script>
+    <script src="china.js"></script>
+    <style>
+        .demo{
+            height: 800px;
+            border:1px solid #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo" id="box"></div>
+    <script>
+        var myChart = echarts.init(document.getElementById('box'));
+        var option = {
+            title:{
+                text:'22053312范凯',
+                left:'center',
+                textStyle:{
+                    fontSize:22
+                }
+            },
+            series:[
+                {
+                    name: '中国',
+                    type:'map',
+                    map:"china",
+                    data:[
+                      
+                        { name:'天津', itemStyle:{ normal:{ areaColor:'#badc58' } } },
+                        { name:'上海', itemStyle:{ normal:{ areaColor:'#c7ecee' } } },
+                        { name:'安徽', itemStyle:{ normal:{ areaColor:'#f9ca24' } } },
+                        { name:'福建', itemStyle:{ normal:{ areaColor:'#f6e58d' } } },
+                        { name:'江西', itemStyle:{ normal:{ areaColor:'#ff7979' } } }
+                    ]
+                }
+            ]
+        };
+        myChart.setOption(option);
+    </script>
+    
+    
+</body>
+</html>

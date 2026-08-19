@@ -1,0 +1,73 @@
+#title{
+  height:10%;
+  position: absolute;
+  top:0;
+  left:0;
+  display: flex;
+  justify-content: center;
+  color: hsl(120, 60%, 70%);
+  width: 100%;
+  align-items: center;
+  font-size: 40px;
+  
+}
+
+#title.time{
+position: absolute;
+left:20px;
+font-size: 20px;
+}
+
+#time {
+    color: red; /* 您可以选择任何颜色 */
+    font-family: Arial, sans-serif; /* 添加这一行 */
+}
+
+#left1{
+  background-color: #f391bd1c; /* 修改颜色 */
+  width: 30%;
+  height: 45%;
+  position: absolute;
+  top: 10%;
+  left: 0;
+}
+#left2{
+background-color: rgb(139, 49, 58); /* 修改颜色 */
+width: 30%;
+height:45%;
+position: absolute;
+top:55%;
+left:0;
+}
+#center1{
+background-color: rgb(84, 180, 148); /* 修改颜色 */
+width: 40%;
+height:25%;
+position: absolute;
+top:10%;
+left:30%;
+}
+#center2{
+background-color: rgb(212, 153, 75); /* 修改颜色 */
+width: 40%;
+height:65%;
+position: absolute;
+top:35%;
+left:30%;
+}
+#right1{
+  background-color: #f391bd1c; /* 修改颜色 */
+width: 30%;
+height:45%;
+position: absolute;
+top:10%;
+left:70%;
+}
+#right2{
+background-color: rgb(23, 53, 155); /* 修改颜色 */
+width: 30%;
+height:45%;
+position: absolute;
+top:55%;
+left:70%;
+}

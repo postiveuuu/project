@@ -1,0 +1,46 @@
+</html><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>湖北省地图</title>
+    <script src="https://cdn.staticfile.org/echarts/4.3.0/echarts.min.js"></script>
+    <script src="hubei2.js"></script>
+    <head>
+<body>
+    <div id="map" style="width: 400px;height:400px;"></div>
+    <script type="text/javascript">
+        var myChart = echarts.init(document.getElementById('map'));
+var option = {
+title: {
+    text: '湖北省地图'
+},
+tooltip: {},
+series: [{
+    type: 'map',
+    name: 'hubei',
+    map: 'hubei',
+    data: [
+    {name: '武汉市', value: 100,itemStyle: {areaColor: 'red'}},
+    {name: '黄石市', value: 80,itemStyle: {areaColor: 'green'}},
+    {name: '十堰市', value: 60,itemStyle: {areaColor: 'blue'}},
+    {name: '宜昌市', value: 50,itemStyle: {areaColor: 'yellow'}},
+    {name: '襄阳市', value: 70,itemStyle: {areaColor: 'pink'}},
+    {name: '鄂州市', value: 55,itemStyle: {areaColor: 'purple'}},
+    {name: '荆门市', value: 25,itemStyle: {areaColor: 'orange'}},
+    {name: '孝感市', value: 75,itemStyle: {areaColor: 'cyan'}},
+    {name: '荆州市', value: 45,itemStyle: {areaColor: 'brown'}},
+    {name: '黄冈市', value: 65,itemStyle: {areaColor: 'gray'}},
+    {name: '咸宁市', value: 95,itemStyle: {areaColor: 'gold'}},
+    {name: '随州市', value: 90,itemStyle: {areaColor: 'silver'}},
+    {name: '恩施土家族苗族自治州', value: 40,itemStyle: {areaColor: 'maroon'}},
+    {name: '仙桃市', value: 85,itemStyle: {areaColor: 'navy'}},
+    {name: '潜江市', value: 35,itemStyle: {areaColor: 'lime'}},
+    {name: '天门市', value: 30,itemStyle: {areaColor: 'teal'}},
+    {name: '神农架林区', value: 20,itemStyle: {areaColor: 'fuchsia'}}
+    ]
+}]
+};
+myChart.setOption(option);
+    </script>
+</body>
+</html>
